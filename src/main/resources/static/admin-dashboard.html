@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ShieldLife</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" style="background: linear-gradient(180deg, #0f172a, #1e293b);">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="assets/logo.png" alt="Logo">
+                ShieldLife <span style="font-size:0.75rem; color:var(--secondary);">ADMIN</span>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="sidebar-item active" data-target="admin-overview" onclick="switchSection('admin-overview', this)">
+                <i class="fa-solid fa-chart-pie"></i> Overview
+            </div>
+            <div class="sidebar-item" data-target="manage-claims" onclick="switchSection('manage-claims', this)">
+                <i class="fa-solid fa-scale-balanced"></i> Verify Claims
+            </div>
+            <div class="sidebar-item" data-target="system-policies" onclick="switchSection('system-policies', this)">
+                <i class="fa-solid fa-list-check"></i> System Policies
+            </div>
+            <div class="sidebar-item" data-target="pending-approvals" onclick="switchSection('pending-approvals', this)" id="nav-pending-approvals" style="display:none;">
+                <i class="fa-solid fa-clipboard-check"></i> Pending Approvals
+            </div>
+            <div class="sidebar-item" data-target="reports-tab" onclick="switchSection('reports-tab', this)">
+                <i class="fa-solid fa-file-export"></i> Reports
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-item" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h2>System Control Panel</h2>
+            <div class="user-profile">
+                <span class="text-muted" id="admin-name">Role: Admin</span>
+                <div class="avatar" style="background: #0f172a;">A</div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="admin-overview" class="content-section active">
+            <div class="metric-grid">
+                <div class="metric-card" style="cursor: pointer;" onclick="showAdminDetails('users')">
+                    <h3>Total Users</h3>
+                    <div class="value" id="admin-metric-users">0</div>
+                </div>
+                <div class="metric-card" style="cursor: pointer;" onclick="showAdminDetails('claims')">
+                    <h3>Pending Claims</h3>
+                    <div class="value" id="admin-metric-claims" style="color:var(--warning)">0</div>
+                </div>
+                <div class="metric-card" style="cursor: pointer;" onclick="showAdminDetails('policies')">
+                    <h3>Total Policies Sold</h3>
+                    <div class="value" id="admin-metric-policies" style="color:var(--success)">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verify Claims Section -->
+        <section id="manage-claims" class="content-section">
+            <h2 class="mb-4">Pending Claims Verification</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>User ID</th>
+                            <th>Policy ID</th>
+                            <th>Amount (₹)</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-claims-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- System Policies -->
+        <section id="system-policies" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-4">
+                <h2>Policy Catalog</h2>
+                <button class="btn btn-secondary" onclick="document.getElementById('add-policy-modal').style.display='block'">+ Add Policy</button>
+            </div>
+            <div class="table-wrapper">
+                <table id="admin-catalog-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Base Premium (₹)</th>
+                            <th>Coverage (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-catalog-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pending Approvals -->
+        <section id="pending-approvals" class="content-section">
+            <h2 class="mb-4">Pending Policy Approvals</h2>
+            <p class="text-muted mb-4">Review and approve new policy configurations submitted by managers.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Base Premium (₹)</th>
+                            <th>Coverage (₹)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-policies-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports-tab" class="content-section">
+            <h2 class="mb-4">Export Administrative Reports</h2>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+                <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 1rem;">
+                    <h3 class="mb-2">Claims Report</h3>
+                    <p class="text-muted mb-4">Export all claim activities within a date range.</p>
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <button class="btn btn-primary" onclick="exportAdminReport('claims')">Export CSV</button>
+                </div>
+                
+                <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 1rem;">
+                    <h3 class="mb-2">Enrollments Report</h3>
+                    <p class="text-muted mb-4">Export policy enrollment data filtered by date.</p>
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <button class="btn btn-primary" onclick="exportAdminReport('enrollments')">Export CSV</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Add Policy Modal -->
+    <div id="add-policy-modal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content" style="background-color: var(--surface); margin: 5% auto; padding: 20px; border: 1px solid var(--border); border-radius: 10px; width: 80%; max-width: 500px;">
+            <span class="close" onclick="document.getElementById('add-policy-modal').style.display='none'" style="color: var(--text); float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 class="mb-4">Configure New Policy</h2>
+            <form onsubmit="requestPolicy(event)">
+                <div class="form-group">
+                    <label class="form-label">Policy Type</label>
+                    <select id="ap-type" class="form-control" required>
+                        <option value="Health">Health Insurance</option>
+                        <option value="Life">Life Insurance</option>
+                        <option value="Vehicle">Vehicle Insurance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Policy ID (e.g. H10)</label>
+                    <input type="text" id="ap-id" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Policy Name</label>
+                    <input type="text" id="ap-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Base Premium (₹)</label>
+                    <input type="number" id="ap-premium" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Coverage Amount (₹)</label>
+                    <input type="number" id="ap-coverage" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Policy</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Details Modal -->
+    <div id="admin-details-modal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content" style="background-color: var(--surface); margin: 5% auto; padding: 25px; border: 1px solid var(--border); border-radius: 12px; width: 90%; max-width: 1000px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <span class="close" onclick="document.getElementById('admin-details-modal').style.display='none'" style="color: var(--text); float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 id="admin-details-title" class="mb-4">System Details</h2>
+            <div id="admin-details-content" class="table-wrapper">
+                <!-- Populated by app.js -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+target/
+out/
+.idea/
+*.iml
+*.class
+admin_documents/
+user_documents/
+data/insurance.db
+data/*.db
+data/*.txt

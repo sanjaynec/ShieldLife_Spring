@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | ShieldLife</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="assets/logo.png" alt="Logo">
+                ShieldLife
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="sidebar-item active" data-target="dashboard-overview" onclick="switchSection('dashboard-overview', this)">
+                <i class="fa-solid fa-house"></i> Overview
+            </div>
+            <div class="sidebar-item" data-target="available-policies" onclick="switchSection('available-policies', this)">
+                <i class="fa-solid fa-list"></i> Catalog
+            </div>
+            <div class="sidebar-item" data-target="my-enrollments" onclick="switchSection('my-enrollments', this)">
+                <i class="fa-solid fa-file-contract"></i> My Enrollments
+            </div>
+            <div class="sidebar-item" data-target="my-claims" onclick="switchSection('my-claims', this)">
+                <i class="fa-solid fa-notes-medical"></i> Claims
+            </div>
+            <div class="sidebar-item" data-target="wallet-tab" onclick="switchSection('wallet-tab', this)">
+                <i class="fa-solid fa-wallet"></i> Wallet
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-item" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h2>Welcome back, <span id="display-name">Sanjay</span></h2>
+            <div class="user-profile">
+                <span class="text-muted" id="display-wallet">Wallet: ₹50,000.00</span>
+                <div class="avatar">S</div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="dashboard-overview" class="content-section active">
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h3>Active Policies</h3>
+                    <div class="value" id="metric-policies">2</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Paid Premium</h3>
+                    <div class="value" id="metric-premium">₹18,000</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Pending Claims</h3>
+                    <div class="value" id="metric-claims">1</div>
+                </div>
+            </div>
+            
+            <div style="background: var(--surface); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border);">
+                <h3 class="mb-2">Recent Activity</h3>
+                <p class="text-muted">You recently claimed ₹5000 under your 'Health Secure Plus' policy. It is currently <span style="color:var(--warning); font-weight: 500;">Pending</span>.</p>
+            </div>
+        </section>
+
+        <!-- Available Policies Section -->
+        <section id="available-policies" class="content-section">
+            <h2 class="mb-2">Policy Catalog</h2>
+            <p class="text-muted mb-4">Browse and enroll in new protection plans.</p>
+            <div class="table-wrapper">
+                <table id="catalog-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Premium (₹)</th>
+                            <th>Coverage (₹)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalog-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- My Enrollments Section -->
+        <section id="my-enrollments" class="content-section">
+            <h2 class="mb-2">My Enrolled Policies</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Policy ID</th>
+                            <th>Policy Name</th>
+                            <th>Type</th>
+                            <th>Premium Paid</th>
+                            <th>Enrollment Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enrollments-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Claims Section -->
+        <section id="my-claims" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-4">
+                <h2>My Claims</h2>
+                <button class="btn btn-primary" onclick="showFileClaimModal()">+ File New Claim</button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Policy ID</th>
+                            <th>Amount (₹)</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="claims-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="wallet-tab" class="content-section">
+            <h2 class="mb-2">Wallet Management</h2>
+            <p class="text-muted mb-4">Add funds to easily purchase policies.</p>
+            
+            <div style="max-width: 400px; padding: 2rem; border: 1px solid var(--border); border-radius: 1rem;">
+                <div class="form-group">
+                    <label class="form-label">Current Balance: <strong style="font-size: 1.25rem; color: var(--primary);" id="wallet-balance-big">₹50000.00</strong></label>
+                </div>
+                <div class="form-group mt-4">
+                    <label class="form-label">Amount to Add (₹)</label>
+                    <input type="number" id="topup-amount" class="form-control" placeholder="1000">
+                </div>
+                <button class="btn btn-primary" onclick="addFunds()" style="width: 100%;">Add Funds</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

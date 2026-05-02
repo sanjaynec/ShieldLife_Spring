@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | ShieldLife</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="assets/logo.png" alt="Logo">
+                ShieldLife
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="sidebar-item active" data-target="dashboard-overview" onclick="switchSection('dashboard-overview', this)">
+                <i class="fa-solid fa-house"></i> Overview
+            </div>
+            <div class="sidebar-item" data-target="available-policies" onclick="switchSection('available-policies', this)">
+                <i class="fa-solid fa-list"></i> Catalog
+            </div>
+            <div class="sidebar-item" data-target="my-enrollments" onclick="switchSection('my-enrollments', this)">
+                <i class="fa-solid fa-file-contract"></i> My Enrollments
+            </div>
+            <div class="sidebar-item" data-target="my-claims" onclick="switchSection('my-claims', this)">
+                <i class="fa-solid fa-notes-medical"></i> Claims
+            </div>
+            <div class="sidebar-item" data-target="wallet-tab" onclick="switchSection('wallet-tab', this)">
+                <i class="fa-solid fa-wallet"></i> Wallet
+            </div>
+            <div class="sidebar-item" data-target="profile-settings" onclick="switchSection('profile-settings', this)">
+                <i class="fa-solid fa-user-gear"></i> Profile
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-item" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h2>Welcome back, <span id="display-name">Sanjay</span></h2>
+            <div class="user-profile">
+                <span class="text-muted" id="display-wallet">Wallet: ₹50,000.00</span>
+                <div class="avatar">S</div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="dashboard-overview" class="content-section active">
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h3>Active Policies</h3>
+                    <div class="value" id="metric-policies">2</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Paid Premium</h3>
+                    <div class="value" id="metric-premium">₹18,000</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Pending Claims</h3>
+                    <div class="value" id="metric-claims">1</div>
+                </div>
+            </div>
+            
+            <div style="background: var(--surface); padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border);">
+                <h3 class="mb-2">Recent Activity</h3>
+                <p class="text-muted">You recently claimed ₹5000 under your 'Health Secure Plus' policy. It is currently <span style="color:var(--warning); font-weight: 500;">Pending</span>.</p>
+            </div>
+        </section>
+
+        <!-- Available Policies Section -->
+        <section id="available-policies" class="content-section">
+            <h2 class="mb-2">Policy Catalog</h2>
+            <p class="text-muted mb-4">Browse and enroll in new protection plans.</p>
+            <div class="policy-grid" id="catalog-grid">
+                <!-- Populated by app.js with professional cards -->
+            </div>
+        </section>
+
+        <!-- My Enrollments Section -->
+        <section id="my-enrollments" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-4">
+                <h2 class="mb-2">My Enrolled Policies</h2>
+                <button class="btn btn-secondary" onclick="viewDocument('bills')"><i class="fa-solid fa-file-invoice"></i> View All Bills</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Policy ID</th>
+                            <th>Policy Name</th>
+                            <th>Installments (Paid/Total)</th>
+                            <th>Next Due</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enrollments-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Claims Section -->
+        <section id="my-claims" class="content-section">
+            <h2 class="mb-2">My Claims</h2>
+            <p class="text-muted mb-4">Select an active policy below to file a new claim, or view your claim history.</p>
+
+            <div id="claim-eligible-policies" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;" class="mb-5">
+                <!-- Populated by app.js with user's active policies -->
+            </div>
+            
+            <h3 class="mb-3">Claim History</h3>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Policy ID</th>
+                            <th>Amount (₹)</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="claims-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Wallet Section -->
+        <section id="wallet-tab" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-4">
+                <h2 class="mb-2">Wallet Management</h2>
+                <button class="btn btn-secondary" onclick="viewDocument('wallet')"><i class="fa-solid fa-file-invoice-dollar"></i> View Statement</button>
+            </div>
+            <p class="text-muted mb-4">Add funds to easily purchase policies.</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div style="padding: 2rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface);">
+                    <h3 class="mb-4">Top-up Wallet</h3>
+                    <div class="form-group">
+                        <label class="form-label">Current Balance: <strong style="font-size: 1.25rem; color: var(--primary);" id="wallet-balance-big">₹50000.00</strong></label>
+                    </div>
+                    <div class="form-group mt-4">
+                        <label class="form-label">Amount to Add (₹)</label>
+                        <input type="number" id="topup-amount" class="form-control" placeholder="1000">
+                    </div>
+                    <button class="btn btn-primary" onclick="addFunds()" style="width: 100%;">Add Funds</button>
+                </div>
+
+                <div style="padding: 2rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface);">
+                    <h3 class="mb-4">Pending Premium Payments</h3>
+                    <div id="pending-bills-list">
+                        <!-- Populated by app.js -->
+                        <p class="text-muted">No pending payments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Settings Section -->
+        <section id="profile-settings" class="content-section">
+            <h2 class="mb-2">Profile Settings</h2>
+            <p class="text-muted mb-4">Manage your personal information and account security.</p>
+            <div style="background: var(--surface); padding: 2rem; border-radius: 1rem; border: 1px solid var(--border); max-width: 600px;">
+                <form id="profile-form" onsubmit="event.preventDefault(); showNotification('Profile updated successfully!', 'success');">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="profile-name" class="form-control" value="Sanjay">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="profile-email" class="form-control" value="sanjay@example.com">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" id="profile-phone" class="form-control" value="9876543210">
+                    </div>
+                    <div style="display: flex; gap: 1rem;" class="mt-3">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Age</label>
+                            <input type="number" id="profile-age" class="form-control" value="" readonly>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Gender</label>
+                            <select id="profile-gender" class="form-control" disabled>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <h3 class="mt-4 mb-3">Change Password</h3>
+                    <div class="form-group">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-4 w-full">Save Changes</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Document Modal -->
+    <div id="document-modal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content" style="background-color: var(--surface); margin: 5% auto; padding: 20px; border: 1px solid var(--border); border-radius: 10px; width: 80%; max-width: 800px;">
+            <span class="close" onclick="closeDocumentModal()" style="color: var(--text); float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 id="document-modal-title" class="mb-4">Document Viewer</h2>
+            <pre id="document-modal-content" style="background: var(--background); padding: 1rem; border-radius: 5px; overflow-x: auto; font-family: monospace; line-height: 1.5; color: var(--text);"></pre>
+        </div>
+    </div>
+
+    <!-- Policy Details Modal -->
+    <div id="policy-details-modal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-content" style="background-color: var(--surface); margin: 5% auto; padding: 0; border: 1px solid var(--border); border-radius: 10px; width: 90%; max-width: 700px; overflow: hidden;">
+            <div id="policy-details-image" style="height: 200px; background-size: cover; background-position: center;"></div>
+            <div style="padding: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <span id="policy-details-category" class="policy-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;"></span>
+                        <h2 id="policy-details-name" style="margin-bottom: 0.5rem;">Policy Name</h2>
+                    </div>
+                    <span class="close" onclick="closePolicyDetailsModal()" style="font-size: 28px; cursor: pointer; color: var(--text);">&times;</span>
+                </div>
+                <p id="policy-details-desc" class="text-muted mb-4"></p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="padding: 1rem; background: var(--background); border-radius: 8px;">
+                        <span class="text-muted text-sm">Monthly Premium</span>
+                        <h3 id="policy-details-premium" style="color: var(--primary);">₹0</h3>
+                    </div>
+                    <div style="padding: 1rem; background: var(--background); border-radius: 8px;">
+                        <span class="text-muted text-sm">Coverage Amount</span>
+                        <h3 id="policy-details-coverage">₹0</h3>
+                    </div>
+                </div>
+                <button id="policy-details-enroll-btn" class="btn btn-primary w-full">Enroll Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

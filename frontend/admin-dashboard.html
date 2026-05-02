@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ShieldLife</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" style="background: linear-gradient(180deg, #0f172a, #1e293b);">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <img src="assets/logo.png" alt="Logo">
+                ShieldLife <span style="font-size:0.75rem; color:var(--secondary);">ADMIN</span>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="sidebar-item active" data-target="admin-overview" onclick="switchSection('admin-overview', this)">
+                <i class="fa-solid fa-chart-pie"></i> Overview
+            </div>
+            <div class="sidebar-item" data-target="manage-claims" onclick="switchSection('manage-claims', this)">
+                <i class="fa-solid fa-scale-balanced"></i> Verify Claims
+            </div>
+            <div class="sidebar-item" data-target="system-policies" onclick="switchSection('system-policies', this)">
+                <i class="fa-solid fa-list-check"></i> System Policies
+            </div>
+            <div class="sidebar-item" data-target="reports-tab" onclick="switchSection('reports-tab', this)">
+                <i class="fa-solid fa-file-export"></i> Reports
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-item" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h2>System Control Panel</h2>
+            <div class="user-profile">
+                <span class="text-muted">Role: Life Manager</span>
+                <div class="avatar" style="background: #0f172a;">A</div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="admin-overview" class="content-section active">
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h3>Total Users</h3>
+                    <div class="value">2</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Pending Claims</h3>
+                    <div class="value" style="color:var(--warning)">1</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Policies Sold</h3>
+                    <div class="value" style="color:var(--success)">2</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verify Claims Section -->
+        <section id="manage-claims" class="content-section">
+            <h2 class="mb-4">Pending Claims Verification</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>User ID</th>
+                            <th>Policy ID</th>
+                            <th>Amount (₹)</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-claims-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- System Policies -->
+        <section id="system-policies" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;" class="mb-4">
+                <h2>Policy Catalog</h2>
+                <button class="btn btn-secondary">+ Add Policy</button>
+            </div>
+            <div class="table-wrapper">
+                <table id="admin-catalog-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Base Premium (₹)</th>
+                            <th>Coverage (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-catalog-body">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports-tab" class="content-section">
+            <h2 class="mb-4">Export Administrative Reports</h2>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+                <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 1rem;">
+                    <h3 class="mb-2">Claims Report</h3>
+                    <p class="text-muted mb-4">Export all claim activities within a date range.</p>
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <button class="btn btn-primary" onclick="alert('Report generated and saved to admin_documents/')">Export CSV</button>
+                </div>
+                
+                <div style="padding: 1.5rem; border: 1px solid var(--border); border-radius: 1rem;">
+                    <h3 class="mb-2">Enrollments Report</h3>
+                    <p class="text-muted mb-4">Export policy enrollment data filtered by date.</p>
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <button class="btn btn-primary" onclick="alert('Report generated and saved to admin_documents/')">Export CSV</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

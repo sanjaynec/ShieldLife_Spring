@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldLife Insurance | Secure Your Future</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for standard icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="assets/logo.png" alt="ShieldLife Logo">
+                ShieldLife
+            </a>
+            <div class="nav-links">
+                <a href="catalog.html" class="nav-item">Our Plans</a>
+                <a href="#benefits" class="nav-item">Why Us?</a>
+                <a href="auth.html" class="btn btn-primary">Login / Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 2rem;">
+            <div class="hero-content" style="flex: 1; max-width: 600px;">
+                <h1 class="hero-title">Protecting What Matters Most</h1>
+                <p class="hero-subtitle">Experience instant digital insurance policies. From health and life to standard vehicle coverage, secure your future with lightning-fast claims and zero paperwork.</p>
+                <div class="hero-cta">
+                    <a href="auth.html" class="btn btn-primary">Get Insured Now</a>
+                    <a href="catalog.html" class="btn btn-glass">Explore Policies</a>
+                </div>
+            </div>
+            <div class="hero-carousel" style="flex: 1; max-width: 500px; display: none;">
+                <!-- Hide by default on mobile, show via media query or inline style -->
+                <div style="position: relative; width: 100%; border-radius: 1rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); border: 4px solid rgba(255,255,255,0.2); font-size: 0; background: rgba(0,0,0,0.2);">
+                    <img id="hero-img" src="assets/car_banner.png" style="width: 100%; height: auto; display: block; transition: opacity 0.5s ease-in-out; opacity: 1;">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        // Simple hero image carousel logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.querySelector('.hero-carousel');
+            if (window.innerWidth > 768 && carousel) {
+                carousel.style.display = 'block';
+            }
+            
+            const img = document.getElementById('hero-img');
+            const images = [
+                'assets/car_banner.png',
+                'assets/health_banner.png',
+                'assets/life_banner.png',
+                'assets/bike_banner.png'
+            ];
+            let currentIndex = 0;
+            
+            if (img) {
+                setInterval(() => {
+                    img.style.opacity = 0;
+                    setTimeout(() => {
+                        currentIndex = (currentIndex + 1) % images.length;
+                        img.src = images[currentIndex];
+                        img.style.opacity = 1;
+                    }, 500); // Wait for fade out
+                }, 4000); // Change every 4 seconds
+            }
+        });
+    </script>
+
+    <!-- Categories Section -->
+    <section class="container" style="padding-top: 4rem; padding-bottom: 2rem;">
+        <h2 class="text-center mb-4">Browse by Category</h2>
+        <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+            <a href="catalog.html?category=Vehicle&sub=car" style="text-decoration: none; color: inherit; text-align: center; background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: 150px; transition: transform 0.2s;">
+                <i class="fa-solid fa-car" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="font-size: 1.1rem;">Car</h3>
+            </a>
+            <a href="catalog.html?category=Vehicle&sub=bike" style="text-decoration: none; color: inherit; text-align: center; background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: 150px; transition: transform 0.2s;">
+                <i class="fa-solid fa-motorcycle" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="font-size: 1.1rem;">Bike</h3>
+            </a>
+            <a href="catalog.html?category=Health" style="text-decoration: none; color: inherit; text-align: center; background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: 150px; transition: transform 0.2s;">
+                <i class="fa-solid fa-heart-pulse" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="font-size: 1.1rem;">Health</h3>
+            </a>
+            <a href="catalog.html?category=Life" style="text-decoration: none; color: inherit; text-align: center; background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: 150px; transition: transform 0.2s;">
+                <i class="fa-solid fa-user-shield" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="font-size: 1.1rem;">Life</h3>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features / Benefits -->
+    <section id="benefits" class="features-section">
+        <div class="container">
+            <h2 class="text-center mb-2">The ShieldLife Advantage</h2>
+            <p class="text-center text-muted mb-8">Modern insurance built for the digital age.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-bolt feature-icon"></i>
+                    <h3>Instant Approval</h3>
+                    <p class="mt-1 text-muted">No lengthy paperwork. Get your policy certificate issued instantly upon payment.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-money-bill-wave feature-icon"></i>
+                    <h3>Transparent Pricing</h3>
+                    <p class="mt-1 text-muted">What you see is what you pay. No hidden fees, completely integrated digital wallet.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-notes-medical feature-icon"></i>
+                    <h3>Unified Dashboard</h3>
+                    <p class="mt-1 text-muted">Manage your health, life, and vehicle policies all from one centralized dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" style="background: var(--surface); padding: 4rem 0; border-top: 1px solid var(--border);">
+        <div class="container text-center">
+            <h2 class="mb-4">Get in Touch</h2>
+            <p class="text-muted mb-6" style="max-width: 600px; margin-left: auto; margin-right: auto;">Need help choosing the right policy? Our support team is available 24/7 to assist you.</p>
+            
+            <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;">
+                <div>
+                    <i class="fa-solid fa-phone" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h4 class="mb-1">Call Us</h4>
+                    <p class="text-muted">1-800-SHIELD-LIFE</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-envelope" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h4 class="mb-1">Email Us</h4>
+                    <p class="text-muted">support@shieldlife.com</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-location-dot" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h4 class="mb-1">Visit Us</h4>
+                    <p class="text-muted">123 Insurance Hub, Mumbai, India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #0f172a; color: #94a3b8; padding: 2rem 0; text-align: center;">
+        <div class="container">
+            <p>&copy; 2026 ShieldLife Insurance. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS (For smooth scrolling and global interactions) -->
+    <script src="app.js"></script>
+</body>
+</html>
